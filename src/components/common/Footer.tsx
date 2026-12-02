@@ -130,6 +130,11 @@ export const Footer: React.FC = () => {
                 </button>
               </li>
               <li>
+                <button onClick={() => handleNav('travel')} className="hover:text-[#C5A021] transition-colors">
+                  Travel &amp; Relocation Support
+                </button>
+              </li>
+              <li>
                 <button onClick={() => handleNav('events')} className="hover:text-[#C5A021] transition-colors">
                   Workshops & Family Events
                 </button>

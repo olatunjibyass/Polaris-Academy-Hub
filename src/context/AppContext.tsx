@@ -36,6 +36,7 @@ export type CurrentPageView =
   | 'home'
   | 'programs'
   | 'learning-hub'
+  | 'travel'
   | 'events'
   | 'resources'
   | 'about'
@@ -155,6 +156,16 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         }
         if (!parsed.operatingHours) {
           parsed.operatingHours = 'Tues & Thurs: 4:00 PM – 7:00 PM | Sat: 9:00 AM – 11:00 AM';
+        }
+        if (
+          !parsed.announcementBanner?.text ||
+          parsed.announcementBanner.text.includes('Fall Term 2026')
+        ) {
+          parsed.announcementBanner = {
+            enabled: true,
+            text: 'We now offer Travel & Global Relocation Support',
+            linkUrl: '#travel'
+          };
         }
         return { ...initialSiteSettings, ...parsed };
       } catch {

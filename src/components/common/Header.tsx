@@ -15,7 +15,8 @@ import {
   Mail,
   ChevronRight,
   Sun,
-  CalendarCheck
+  CalendarCheck,
+  Plane
 } from 'lucide-react';
 import { useApp, CurrentPageView, UserRole } from '../../context/AppContext';
 
@@ -37,6 +38,7 @@ export const Header: React.FC = () => {
     { label: 'Home', page: 'home', icon: Sun },
     { label: 'Programs', page: 'programs', icon: Layers },
     { label: 'Learning Hub', page: 'learning-hub', icon: Sparkles },
+    { label: 'Travel', page: 'travel', icon: Plane },
     { label: 'Events', page: 'events', icon: Calendar },
     { label: 'About Us', page: 'about', icon: Info },
     { label: 'Contact', page: 'contact', icon: Mail },
@@ -66,40 +68,41 @@ export const Header: React.FC = () => {
           <div className="animate-marquee-roll flex items-center whitespace-nowrap">
             {/* Block 1 */}
             <div className="flex items-center gap-8 px-4 shrink-0">
-              <span className="flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#FFD700] animate-pulse" />
-                <span>{siteSettings.announcementBanner.text}</span>
-              </span>
-              <button 
-                onClick={() => handleNavClick('programs')}
-                className="bg-white/20 hover:bg-white/30 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 transition-colors border border-white/30"
-              >
-                Explore Now &rarr;
-              </button>
-              <span className="text-[#C5A021]">•</span>
-              <span className="text-emerald-100 font-semibold">✨ Hands-On STEM & Creative Arts for Ages 3–12</span>
-              <span className="text-[#C5A021]">•</span>
-              <span className="text-amber-200">🚀 Small Group Mentorship (1:8 Ratio)</span>
-              <span className="text-[#C5A021]">•</span>
+              {[0, 1, 2].map((i) => (
+                <React.Fragment key={`b1-${i}`}>
+                  <span className="flex items-center gap-2 font-semibold">
+                    <Plane className="w-3.5 h-3.5 text-[#FFD700] shrink-0" />
+                    <span>{siteSettings.announcementBanner.text}</span>
+                  </span>
+                  <button
+                    onClick={() => handleNavClick('travel')}
+                    className="bg-white/20 hover:bg-white/30 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 transition-colors border border-white/30"
+                  >
+                    Explore Travel &rarr;
+                  </button>
+                  <span className="text-[#C5A021]">•</span>
+                </React.Fragment>
+              ))}
             </div>
 
             {/* Block 2 (Duplicate for seamless continuous roll) */}
             <div className="flex items-center gap-8 px-4 shrink-0" aria-hidden="true">
-              <span className="flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#FFD700] animate-pulse" />
-                <span>{siteSettings.announcementBanner.text}</span>
-              </span>
-              <button 
-                onClick={() => handleNavClick('programs')}
-                className="bg-white/20 hover:bg-white/30 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 transition-colors border border-white/30"
-              >
-                Explore Now &rarr;
-              </button>
-              <span className="text-[#C5A021]">•</span>
-              <span className="text-emerald-100 font-semibold">✨ Hands-On STEM & Creative Arts for Ages 3–12</span>
-              <span className="text-[#C5A021]">•</span>
-              <span className="text-amber-200">🚀 Small Group Mentorship (1:8 Ratio)</span>
-              <span className="text-[#C5A021]">•</span>
+              {[0, 1, 2].map((i) => (
+                <React.Fragment key={`b2-${i}`}>
+                  <span className="flex items-center gap-2 font-semibold">
+                    <Plane className="w-3.5 h-3.5 text-[#FFD700] shrink-0" />
+                    <span>{siteSettings.announcementBanner.text}</span>
+                  </span>
+                  <button
+                    onClick={() => handleNavClick('travel')}
+                    tabIndex={-1}
+                    className="bg-white/20 hover:bg-white/30 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 transition-colors border border-white/30"
+                  >
+                    Explore Travel &rarr;
+                  </button>
+                  <span className="text-[#C5A021]">•</span>
+                </React.Fragment>
+              ))}
             </div>
           </div>
         </div>

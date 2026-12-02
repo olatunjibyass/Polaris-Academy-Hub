@@ -8,6 +8,7 @@ import { ToastContainer } from './components/common/ToastContainer';
 import { Hero } from './components/home/Hero';
 import { MissionSection } from './components/home/MissionSection';
 import { ProgramsSection } from './components/home/ProgramsSection';
+import { RelocationSupportSection } from './components/home/RelocationSupportSection';
 import { UpcomingEventsSection } from './components/home/UpcomingEventsSection';
 import { HowWeHelpSection } from './components/home/HowWeHelpSection';
 import { TestimonialsSection } from './components/home/TestimonialsSection';
@@ -15,6 +16,7 @@ import { TestimonialsSection } from './components/home/TestimonialsSection';
 // Page Views
 import { ProgramsView } from './components/programs/ProgramsView';
 import { LearningHubView } from './components/learning-hub/LearningHubView';
+import { TravelView } from './components/travel/TravelView';
 import { EventsView } from './components/events/EventsView';
 import { ResourcesView } from './components/resources/ResourcesView';
 import { AboutView } from './components/about/AboutView';
@@ -59,6 +61,7 @@ const MainContent: React.FC = () => {
             <Hero />
             <MissionSection />
             <ProgramsSection />
+            <RelocationSupportSection />
             <UpcomingEventsSection />
             <HowWeHelpSection />
             <TestimonialsSection />
@@ -67,6 +70,7 @@ const MainContent: React.FC = () => {
 
         {currentPage === 'programs' && <ProgramsView />}
         {currentPage === 'learning-hub' && <LearningHubView />}
+        {currentPage === 'travel' && <TravelView />}
         {currentPage === 'events' && <EventsView />}
         {currentPage === 'resources' && <ResourcesView />}
         {currentPage === 'about' && <AboutView />}

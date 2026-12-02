@@ -27,8 +27,8 @@ export const initialSiteSettings: SiteSettings = {
   nonprofitStatusNotice: '[NONPROFIT STATUS] 501(c)(3) Public Educational Non-Profit Initiative. EIN: [PENDING VERIFICATION]. All community contributions directly support free and subsidized children programs.',
   announcementBanner: {
     enabled: true,
-    text: '🌟 Fall Term 2026 Enrollment Now Open! Free STEM & Arts Discovery Workshops Every Saturday Morning.',
-    linkUrl: '#programs'
+    text: 'We now offer Travel & Global Relocation Support',
+    linkUrl: '#travel'
   }
 };
 
